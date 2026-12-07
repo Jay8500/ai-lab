@@ -24,6 +24,25 @@ export class SupportService {
 
   readonly open = signal(false);
 
+  /**
+   * Opens Circles in a new tab, already signed in as this user (separate session,
+   * so signing out of one app never signs out of the other). Tickets raised here
+   * reach the Spread Apps team in Circles; there the user sees replies and status.
+   */
+  async openCircles(): Promise<void> {
+    // Open the tab right away (inside the click) so pop-up blockers allow it.
+    const tab = window.open('about:blank', '_blank');
+    let url = 'https://circles.spreadapps.in/help-desk?app=ailab';
+    try {
+      const { data } = await this.sb.client.functions.invoke('circles-sso', { body: {} });
+      if (data?.token_hash) url = `https://circles.spreadapps.in/sso#t=${encodeURIComponent(data.token_hash)}&app=ailab`;
+    } catch {
+      /* fall back to the Circles sign-in */
+    }
+    if (tab) tab.location.href = url;
+    else location.href = url;
+  }
+
   async submit(input: TicketInput): Promise<string> {
     const tenantId = this.tenant.tenant()?.id ?? null;
     const uid = this.auth.profile()?.id;

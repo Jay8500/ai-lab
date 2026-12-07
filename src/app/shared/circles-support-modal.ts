@@ -25,6 +25,9 @@ type Priority = 'low' | 'normal' | 'high' | 'urgent';
             <div>
               <h2 class="font-bold text-slate-800">Need help?</h2>
               <p class="text-xs text-slate-400">Raise a ticket · Powered by <b class="text-teal-600">Circles</b></p>
+              <button type="button" class="mt-0.5 text-xs font-semibold text-teal-600 hover:underline" (click)="support.openCircles()">
+                My requests in Circles ↗
+              </button>
             </div>
           </div>
           <button class="rounded-full p-1.5 text-slate-400 hover:bg-slate-100" (click)="close()" aria-label="Close">
@@ -41,7 +44,11 @@ type Priority = 'low' | 'normal' | 'high' | 'urgent';
             <p class="mt-1 text-sm text-slate-500">
               Reference <span class="font-mono font-semibold text-slate-700">#{{ ticketId() }}</span>. The Spread Apps team will get back to you.
             </p>
-            <button class="btn-ghost mt-6" (click)="ticketId.set(null)">Raise another</button>
+            <div class="mt-6 flex flex-wrap justify-center gap-2">
+              <button class="btn-primary" (click)="support.openCircles()">Track it in Circles ↗</button>
+              <button class="btn-ghost" (click)="ticketId.set(null)">Raise another</button>
+            </div>
+            <p class="mt-3 text-xs text-slate-400">Opens Circles signed in as you — see status, replies and add files.</p>
           </div>
         } @else {
           <form class="flex flex-1 flex-col overflow-y-auto" (ngSubmit)="submit()" novalidate>
