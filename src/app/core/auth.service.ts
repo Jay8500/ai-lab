@@ -135,9 +135,9 @@ export class AuthService {
     if (!uid) throw new Error('Not signed in');
     const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
     const path = `${uid}/avatar-${Date.now()}.${ext}`;
-    const { error } = await this.sb.client.storage.from('avatars').upload(path, file, { contentType: file.type });
+    const { error } = await this.sb.client.storage.from('ailab-avatars').upload(path, file, { contentType: file.type });
     if (error) throw error;
-    return this.sb.publicUrl('avatars', path);
+    return this.sb.publicUrl('ailab-avatars', path);
   }
 
   /** True while a sign-out started by this browser is in progress (not a remote revoke). */

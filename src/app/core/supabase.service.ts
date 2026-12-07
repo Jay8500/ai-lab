@@ -47,8 +47,9 @@ export const rememberStorage = {
 
 @Injectable({ providedIn: 'root' })
 export class SupabaseService {
-  readonly client: SupabaseClient = createClient(environment.supabaseUrl, environment.supabaseAnonKey, {
+  readonly client: SupabaseClient<any, any, any> = createClient(environment.supabaseUrl, environment.supabaseAnonKey, {
     auth: { storage: rememberStorage, persistSession: true, autoRefreshToken: true, storageKey: 'sa-lab-auth' },
+    db: { schema: 'ailab' },
   });
 
   publicUrl(bucket: string, path: string): string {

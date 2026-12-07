@@ -22,7 +22,7 @@ const NO_EMAIL_DOMAIN = 'no-email.spreadapps.in';
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { db: { schema: Deno.env.get('AILAB_DB_SCHEMA') ?? 'public' } });
 
   const jwt = (req.headers.get('Authorization') ?? '').replace('Bearer ', '');
   const { data: userData, error: userErr } = await admin.auth.getUser(jwt);

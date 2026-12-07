@@ -1,7 +1,7 @@
 // Public client config. The anon key is safe to ship; RLS protects the data.
 export const environment = {
-  supabaseUrl: 'https://njxnlszjfghbbjpmzwhh.supabase.co',
-  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5qeG5sc3pqZmdoYmJqcG16d2hoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNTU1MzUsImV4cCI6MjEwNzgzMTUzNX0.fwjAAxGlzQ7BAusZDBN5aRS8VSUOR0yyJL4edHl3kDI',
+  supabaseUrl: 'https://dnljgkwekdlrmdzvazkn.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRubGpna3dla2Rscm1kenZhemtuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MDc0MzgsImV4cCI6MjExMjE4MzQzOH0.rAxSnrQiuB4rT9DSShCsRuimmrwIY0LXtNb3MxoUCY0',
   /** Root domain whose subdomains map to lab slugs: srisai.spreadapps.in -> srisai */
   baseDomain: 'spreadapps.in',
   /** Where the super admin console lives. Switch to 'ailab.spreadapps.in' once that domain is on the Netlify site. */

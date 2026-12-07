@@ -16,7 +16,7 @@ const RESERVED = ['www', 'app', 'admin', 'lab', 'labs', 'ailab', 'ai-lab', 'circ
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { db: { schema: Deno.env.get('AILAB_DB_SCHEMA') ?? 'public' } });
   const jwt = (req.headers.get('Authorization') ?? '').replace('Bearer ', '');
   const { data: u } = await admin.auth.getUser(jwt);
   if (!u?.user) return json({ error: 'Not signed in' }, 401);

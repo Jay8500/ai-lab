@@ -89,7 +89,7 @@ function flagFor(p: Param | undefined, n: number | null, sex: string | null, dev
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { db: { schema: Deno.env.get('AILAB_DB_SCHEMA') ?? 'public' } });
 
   const auth = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
   const ctype = req.headers.get('content-type') ?? '';

@@ -115,7 +115,7 @@ export class InboxService {
     this.loadPlan();
     this.channel = this.sb.client
       .channel(`inbox-${uid}`)
-      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'announcement_recipients', filter: `user_id=eq.${uid}` }, async () => {
+      .on('postgres_changes', { event: 'INSERT', schema: 'ailab', table: 'announcement_recipients', filter: `user_id=eq.${uid}` }, async () => {
         const before = new Set(this.items().map((i) => i.id));
         await this.load(uid);
         const fresh = this.items().find((i) => !before.has(i.id));

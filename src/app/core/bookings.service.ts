@@ -53,7 +53,7 @@ export class BookingsService {
     await this.load();
     this.channel = this.sb.client
       .channel('bookings-' + tid)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'test_bookings', filter: `tenant_id=eq.${tid}` }, () => void this.load())
+      .on('postgres_changes', { event: '*', schema: 'ailab', table: 'test_bookings', filter: `tenant_id=eq.${tid}` }, () => void this.load())
       .subscribe();
   }
 

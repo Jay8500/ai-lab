@@ -237,7 +237,7 @@ export class LabService {
       .channel(`visits-${this.tenantId}`)
       .on(
         'postgres_changes',
-        { event: '*', schema: 'public', table: 'visits', filter: `tenant_id=eq.${this.tenantId}` },
+        { event: '*', schema: 'ailab', table: 'visits', filter: `tenant_id=eq.${this.tenantId}` },
         (payload) => {
           if (payload.eventType === 'DELETE') {
             const id = (payload.old as { id: string }).id;

@@ -167,7 +167,7 @@ export class TaskService {
     const filter = this.scope() ? `tenant_id=eq.${this.scope()}` : undefined;
     this.channel = this.sb.client
       .channel(`tasks-${key}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks', ...(filter ? { filter } : {}) }, (p) => {
+      .on('postgres_changes', { event: '*', schema: 'ailab', table: 'tasks', ...(filter ? { filter } : {}) }, (p) => {
         if (p.eventType === 'DELETE') {
           const id = (p.old as { id: string }).id;
           this.tasks.update((l) => l.filter((x) => x.id !== id));

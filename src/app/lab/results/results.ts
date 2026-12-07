@@ -233,7 +233,7 @@ export class LabResults implements OnDestroy {
     void this.loadPendingVerify();
     this.channel = this.sb.client
       .channel('results-' + crypto.randomUUID())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'test_results' }, (p) => {
+      .on('postgres_changes', { event: '*', schema: 'ailab', table: 'test_results' }, (p) => {
         const row = (p.new ?? p.old) as TestResult;
         void this.loadPendingVerify();
         // Analyzer results arriving for the open visit
